@@ -3,12 +3,25 @@
  * https://docs.expo.dev/guides/color-schemes/
  */
 
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import {
+  light,
+  dark,
+  spacing,
+  radius,
+  typography,
+  shadow,
+} from "@/constants/theme";
+import { useColorScheme } from "@/hooks/use-color-scheme";
 
 export function useTheme() {
   const scheme = useColorScheme();
-  const theme = scheme === 'unspecified' ? 'light' : scheme;
+  const colors = scheme === "dark" ? dark : light;
 
-  return Colors[theme];
+  return {
+    ...colors,
+    spacing,
+    radius,
+    typography,
+    shadow,
+  };
 }

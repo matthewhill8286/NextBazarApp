@@ -1,65 +1,121 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
+import { Platform } from "react-native";
 
-import '@/global.css';
+export const light = {
+  primary: "#2563eb",
+  primaryDark: "#1d4ed8",
+  primaryLight: "#eff6ff",
+  primaryMid: "#dbeafe",
 
-import { Platform } from 'react-native';
+  background: "#f9fafb",
+  surface: "#ffffff",
+  border: "#f3f4f6",
+  borderMid: "#e5e7eb",
 
-export const Colors = {
-  light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
-  },
-  dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
-  },
+  text: "#111827",
+  textSecondary: "#6b7280",
+  textMuted: "#9ca3af",
+
+  amber: "#f59e0b",
+  amberLight: "#fef3c7",
+  amberDark: "#92400e",
+
+  red: "#ef4444",
+  redLight: "#fee2e2",
+  redDark: "#991b1b",
+
+  green: "#10b981",
+  greenLight: "#d1fae5",
+
+  purple: "#7c3aed",
+  purpleLight: "#ede9fe",
+
+  orange: "#f97316",
+  orangeLight: "#fff7ed",
 } as const;
 
-export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
+export const dark = {
+  primary: "#3b82f6",
+  primaryDark: "#60a5fa",
+  primaryLight: "#1e3a8a",
+  primaryMid: "#1e40af",
 
-export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
-  },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: 'var(--font-display)',
-    serif: 'var(--font-serif)',
-    rounded: 'var(--font-rounded)',
-    mono: 'var(--font-mono)',
-  },
-});
+  background: "#111827",
+  surface: "#1f2937",
+  border: "#374151",
+  borderMid: "#4b5563",
 
-export const Spacing = {
-  half: 2,
-  one: 4,
-  two: 8,
-  three: 16,
-  four: 24,
-  five: 32,
-  six: 64,
+  text: "#f9fafb",
+  textSecondary: "#9ca3af",
+  textMuted: "#6b7280",
+
+  amber: "#fbbf24",
+  amberLight: "#451a03",
+  amberDark: "#f59e0b",
+
+  red: "#f87171",
+  redLight: "#450a0a",
+  redDark: "#ef4444",
+
+  green: "#34d399",
+  greenLight: "#064e3b",
+
+  purple: "#a78bfa",
+  purpleLight: "#2e1065",
+
+  orange: "#fb923c",
+  orangeLight: "#431407",
 } as const;
 
-export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
-export const MaxContentWidth = 800;
+export const colors = light;
+
+export const spacing = {
+  xs: 4,
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 20,
+  xxl: 24,
+  xxxl: 32,
+} as const;
+
+export const radius = {
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 20,
+  xxl: 24,
+  full: 999,
+} as const;
+
+export const typography = {
+  xs: 11,
+  sm: 13,
+  base: 15,
+  lg: 17,
+  xl: 20,
+  xxl: 24,
+  xxxl: 30,
+} as const;
+
+export const shadow = {
+  sm: Platform.select({
+    web: { boxShadow: "0 1px 4px rgba(0,0,0,0.06)" },
+    default: {
+      shadowColor: "#000",
+      shadowOffset: { width: 0, height: 1 },
+      shadowOpacity: 0.06,
+      shadowRadius: 4,
+      elevation: 2,
+    },
+  })!,
+  md: Platform.select({
+    web: { boxShadow: "0 4px 12px rgba(0,0,0,0.08)" },
+    default: {
+      shadowColor: "#000",
+      shadowOffset: { width: 0, height: 4 },
+      shadowOpacity: 0.08,
+      shadowRadius: 12,
+      elevation: 4,
+    },
+  })!,
+};
